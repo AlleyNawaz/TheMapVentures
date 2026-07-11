@@ -15,7 +15,7 @@ const inter = Inter({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#020617",
+  themeColor: "#0f172a",
   width: "device-width",
   initialScale: 1,
 };
@@ -23,6 +23,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "The Map Ventures | GIS, Remote Sensing & Geospatial Intelligence",
   description: "Enterprise-grade GIS solutions, remote sensing workflows, interactive web maps, and geospatial analytics. We transform complex spatial data into actionable intelligence.",
+  icons: {
+    icon: "/Logo/The Map Ventures Logo.png",
+    shortcut: "/Logo/The Map Ventures Logo.png",
+    apple: "/Logo/The Map Ventures Logo.png",
+  },
   keywords: [
     "GIS",
     "Remote Sensing",

@@ -15,7 +15,8 @@ const PROJECTS = [
     color: "from-amber-600/20 to-red-600/20",
     borderColor: "group-hover:border-amber-500/35",
     accentColor: "text-amber-400",
-    svgType: "elevation"
+    svgType: "elevation",
+    link: "https://themapventures.github.io/Gee_Projects/Landslide.html"
   },
   {
     id: "domestic-violence",
@@ -26,7 +27,8 @@ const PROJECTS = [
     color: "from-red-600/20 to-purple-600/20",
     borderColor: "group-hover:border-red-500/35",
     accentColor: "text-red-400",
-    svgType: "heatmap"
+    svgType: "heatmap",
+    link: "https://themapventures.github.io/Cases_of_Domestic_Violence_n_Terror_Attacks/cases_of_violence_against_women_heatmap_with_custom_legend.html"
   },
   {
     id: "historical-terrorism",
@@ -37,7 +39,8 @@ const PROJECTS = [
     color: "from-purple-600/20 to-blue-600/20",
     borderColor: "group-hover:border-purple-500/35",
     accentColor: "text-purple-400",
-    svgType: "dashboard"
+    svgType: "dashboard",
+    link: "https://youtube.com/shorts/MUymvuqy3ls"
   },
   {
     id: "housing-portal",
@@ -48,7 +51,8 @@ const PROJECTS = [
     color: "from-emerald-600/20 to-teal-600/20",
     borderColor: "group-hover:border-emerald-500/35",
     accentColor: "text-emerald-400",
-    svgType: "cadastral"
+    svgType: "cadastral",
+    link: "https://themapventures.github.io/Housing_Portal/housing_dashboard_updated.html"
   }
 ];
 
@@ -56,6 +60,7 @@ const CATEGORIES = ["All", "Spatial Analysis", "Geospatial Intelligence", "Web M
 
 export default function Projects() {
   const [filter, setFilter] = useState("All");
+  const [selectedVideo, setSelectedVideo] = useState<string | null>(null);
 
   const filteredProjects = filter === "All" 
     ? PROJECTS 
@@ -66,8 +71,8 @@ export default function Projects() {
     switch (type) {
       case "elevation":
         return (
-          <svg className="w-full h-full bg-[#050b1a]" viewBox="0 0 400 240" fill="none">
-            <rect width="400" height="240" fill="#040914" />
+          <svg className="w-full h-full bg-[#1e293b]" viewBox="0 0 400 240" fill="none">
+            <rect width="400" height="240" fill="#1b2537" />
             <path d="M 0,160 Q 100,100 200,160 T 400,130" stroke="#f59e0b" strokeWidth="1.5" strokeOpacity="0.4" />
             <path d="M 0,180 Q 90,120 200,180 T 400,150" stroke="#d97706" strokeWidth="1" strokeOpacity="0.3" />
             <path d="M 0,200 Q 120,150 200,200 T 400,180" stroke="#b45309" strokeWidth="0.8" strokeOpacity="0.2" />
@@ -88,8 +93,8 @@ export default function Projects() {
         );
       case "heatmap":
         return (
-          <svg className="w-full h-full bg-[#050b1a]" viewBox="0 0 400 240" fill="none">
-            <rect width="400" height="240" fill="#040914" />
+          <svg className="w-full h-full bg-[#1e293b]" viewBox="0 0 400 240" fill="none">
+            <rect width="400" height="240" fill="#1b2537" />
             {/* Administrative Districts Boundaries */}
             <path d="M 50,40 L 150,30 L 220,90 L 190,160 L 90,180 Z" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
             <path d="M 150,30 L 280,20 L 350,90 L 220,90 Z" stroke="rgba(255,255,255,0.06)" strokeWidth="1" />
@@ -119,8 +124,8 @@ export default function Projects() {
         );
       case "dashboard":
         return (
-          <svg className="w-full h-full bg-[#050b1a]" viewBox="0 0 400 240" fill="none">
-            <rect width="400" height="240" fill="#040914" />
+          <svg className="w-full h-full bg-[#1e293b]" viewBox="0 0 400 240" fill="none">
+            <rect width="400" height="240" fill="#1b2537" />
             {/* Map Grid */}
             <line x1="20" y1="0" x2="20" y2="240" stroke="rgba(255,255,255,0.02)" strokeWidth="1" />
             <line x1="140" y1="0" x2="140" y2="240" stroke="rgba(255,255,255,0.02)" strokeWidth="1" />
@@ -148,8 +153,8 @@ export default function Projects() {
         );
       case "cadastral":
         return (
-          <svg className="w-full h-full bg-[#050b1a]" viewBox="0 0 400 240" fill="none">
-            <rect width="400" height="240" fill="#040914" />
+          <svg className="w-full h-full bg-[#1e293b]" viewBox="0 0 400 240" fill="none">
+            <rect width="400" height="240" fill="#1b2537" />
             {/* Cadastral Parcels Grid */}
             <path d="M 30,30 L 110,25 L 120,90 L 40,85 Z" fill="rgba(16, 185, 129, 0.05)" stroke="#10b981" strokeWidth="1" />
             <path d="M 110,25 L 190,20 L 205,80 L 120,90 Z" fill="rgba(16, 185, 129, 0.05)" stroke="#10b981" strokeWidth="1" />
@@ -205,7 +210,7 @@ export default function Projects() {
               <button
                 key={cat}
                 onClick={() => setFilter(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold font-outfit border transition-all duration-300 ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold font-outfit border transition-all duration-300 cursor-pointer ${
                   filter === cat
                     ? "bg-primary border-primary text-text-white shadow-[0_0_15px_rgba(37,99,235,0.25)]"
                     : "bg-bg-dark border-white/5 text-text-slate/60 hover:text-text-white hover:border-white/10"
@@ -234,7 +239,16 @@ export default function Projects() {
                 <div className={`absolute -inset-px bg-gradient-to-tr ${project.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none rounded-2xl`} />
 
                 {/* SVG Thumbnail map wrapper */}
-                <div className="w-full aspect-[5/3] overflow-hidden relative border-b border-white/5">
+                <div 
+                  onClick={() => {
+                    if (project.link.endsWith(".mp4") || project.link.includes("youtube.com") || project.link.includes("youtu.be")) {
+                      setSelectedVideo(project.link);
+                    } else {
+                      window.open(project.link, "_blank", "noopener,noreferrer");
+                    }
+                  }}
+                  className="w-full aspect-[5/3] overflow-hidden relative border-b border-white/5 text-left cursor-pointer"
+                >
                   {renderSVGThumbnail(project.svgType)}
                   
                   {/* Category Badge overlay */}
@@ -244,7 +258,7 @@ export default function Projects() {
                 </div>
 
                 {/* Card details */}
-                <div className="p-8 flex flex-col flex-1 relative z-10">
+                <div className="p-8 flex flex-col flex-1 relative z-10 text-left">
                   <h3 className="font-outfit text-2xl font-extrabold text-text-white tracking-tight mb-3 group-hover:text-primary transition-colors duration-300">
                     {project.title}
                   </h3>
@@ -265,19 +279,84 @@ export default function Projects() {
                   </div>
 
                   {/* Action Link button */}
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-primary group-hover:text-text-white transition-colors duration-300 cursor-pointer w-fit"
-                  >
-                    <span>Request Details</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  {project.link.endsWith(".mp4") || project.link.includes("youtube.com") || project.link.includes("youtu.be") ? (
+                    <button
+                      onClick={() => setSelectedVideo(project.link)}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-text-white transition-colors duration-300 cursor-pointer w-fit"
+                    >
+                      <span>Watch Demo Video</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </button>
+                  ) : (
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-primary group-hover:text-text-white transition-colors duration-300 cursor-pointer w-fit"
+                    >
+                      <span>Launch Project</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </motion.div>
             ))}
           </AnimatePresence>
         </div>
       </div>
+
+      {/* Video Modal Lightbox */}
+      <AnimatePresence>
+        {selectedVideo && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6"
+            onClick={() => setSelectedVideo(null)}
+          >
+            <motion.div
+              initial={{ scale: 0.95, y: 15 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.95, y: 15 }}
+              transition={{ duration: 0.3 }}
+              className="relative w-full max-w-4xl aspect-video rounded-2xl border border-white/10 bg-bg-dark overflow-hidden shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setSelectedVideo(null)}
+                className="absolute top-4 right-4 z-10 p-2 rounded-full bg-black/60 border border-white/10 text-text-slate hover:text-text-white transition-all shadow-md cursor-pointer"
+                aria-label="Close video player"
+              >
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+
+              {selectedVideo.includes("youtube.com") || selectedVideo.includes("youtu.be") ? (
+                <iframe
+                  src={`https://www.youtube.com/embed/${
+                    selectedVideo.includes("shorts/") 
+                      ? selectedVideo.split("shorts/")[1]?.split("?")[0]
+                      : selectedVideo.split("v=")[1]?.split("&")[0]
+                  }?autoplay=1`}
+                  className="w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              ) : (
+                <video
+                  src={selectedVideo}
+                  className="w-full h-full object-contain"
+                  controls
+                  autoPlay
+                  playsInline
+                />
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

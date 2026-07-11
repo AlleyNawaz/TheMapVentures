@@ -31,32 +31,93 @@ export default function Contact() {
   });
 
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const validate = () => {
+    const newErrors: Record<string, string> = {};
+    
+    if (!formData.firstName.trim()) {
+      newErrors.firstName = "First name is required.";
+    } else if (formData.firstName.trim().length < 2) {
+      newErrors.firstName = "First name must be at least 2 characters.";
+    }
+
+    if (!formData.email.trim()) {
+      newErrors.email = "Email address is required.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Please enter a valid email address.";
+    }
+
+    if (!formData.service) {
+      newErrors.service = "Please select a service.";
+    }
+
+    if (!formData.message.trim()) {
+      newErrors.message = "Message is required.";
+    } else if (formData.message.trim().length < 20) {
+      newErrors.message = "Message must be at least 20 characters.";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+    
+    // Clear validation error on change
+    if (errors[name]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.firstName || !formData.email || !formData.message) {
-      setStatus("error");
+    if (!validate()) {
       return;
     }
 
     setStatus("submitting");
-    // Simulate API call
-    setTimeout(() => {
-      setStatus("success");
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        organization: "",
-        service: "",
-        message: "",
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
       });
-    }, 1200);
+
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setStatus("success");
+        setFormData({
+          firstName: "",
+          lastName: "",
+          email: "",
+          organization: "",
+          service: "",
+          message: "",
+        });
+        setErrors({});
+      } else {
+        if (data.errors) {
+          setErrors(data.errors);
+          setStatus("idle");
+        } else {
+          setStatus("error");
+        }
+      }
+    } catch (error) {
+      console.error("Form submission error:", error);
+      setStatus("error");
+    }
   };
 
   return (
@@ -151,24 +212,27 @@ export default function Contact() {
                 <div className="py-12 text-center flex flex-col items-center justify-center">
                   <CheckCircle2 className="w-16 h-16 text-accent animate-bounce mb-6" />
                   <h3 className="font-outfit text-2xl font-extrabold text-text-white tracking-tight mb-3">
-                    Consultation Scheduled!
+                    Thank you!
                   </h3>
                   <p className="text-text-slate max-w-md mx-auto leading-relaxed">
-                    Thank you for reaching out. A geospatial specialist from The Map Ventures team will review your project parameters and contact you shortly.
+                    Your inquiry has been sent successfully.<br />We&apos;ll contact you shortly.
                   </p>
                   <button
                     onClick={() => setStatus("idle")}
-                    className="mt-8 px-6 py-2.5 rounded-full text-xs font-semibold bg-bg-slate border border-white/10 hover:border-primary/50 text-text-white transition-all"
+                    className="mt-8 px-6 py-2.5 rounded-full text-xs font-semibold bg-bg-slate border border-white/10 hover:border-primary/50 text-text-white transition-all cursor-pointer"
                   >
                     Send another message
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit} className="space-y-6" noValidate>
                   {status === "error" && (
-                    <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/35 text-red-400 text-xs flex items-center gap-2">
-                      <AlertCircle className="w-4 h-4 shrink-0" />
-                      <span>Please fill in all required fields (First Name, Email, and Message).</span>
+                    <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/35 text-red-400 text-xs flex flex-col items-start gap-1">
+                      <div className="flex items-center gap-2 font-bold">
+                        <AlertCircle className="w-4 h-4 shrink-0" />
+                        <span>Something went wrong.</span>
+                      </div>
+                      <span className="pl-6 text-text-slate/85">Please try again later.</span>
                     </div>
                   )}
 
@@ -184,9 +248,14 @@ export default function Contact() {
                         required
                         value={formData.firstName}
                         onChange={handleChange}
-                        className="px-4 py-3 rounded-xl bg-bg-slate/50 border border-white/5 text-text-white placeholder-text-slate/35 focus:outline-none focus:border-primary/70 transition-all font-sans text-sm"
+                        className={`px-4 py-3 rounded-xl bg-bg-slate/50 border text-text-white placeholder-text-slate/35 focus:outline-none focus:border-primary/70 transition-all font-sans text-sm ${
+                          errors.firstName ? "border-red-500/50" : "border-white/5"
+                        }`}
                         placeholder="John"
                       />
+                      {errors.firstName && (
+                        <span className="text-red-400 text-[11px] mt-1.5 block font-sans">{errors.firstName}</span>
+                      )}
                     </div>
 
                     <div className="flex flex-col text-left">
@@ -217,9 +286,14 @@ export default function Contact() {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        className="px-4 py-3 rounded-xl bg-bg-slate/50 border border-white/5 text-text-white placeholder-text-slate/35 focus:outline-none focus:border-primary/70 transition-all font-sans text-sm"
+                        className={`px-4 py-3 rounded-xl bg-bg-slate/50 border text-text-white placeholder-text-slate/35 focus:outline-none focus:border-primary/70 transition-all font-sans text-sm ${
+                          errors.email ? "border-red-500/50" : "border-white/5"
+                        }`}
                         placeholder="john.doe@company.com"
                       />
+                      {errors.email && (
+                        <span className="text-red-400 text-[11px] mt-1.5 block font-sans">{errors.email}</span>
+                      )}
                     </div>
 
                     <div className="flex flex-col text-left">
@@ -240,23 +314,28 @@ export default function Contact() {
 
                   <div className="flex flex-col text-left">
                     <label htmlFor="service" className="text-xs font-bold uppercase tracking-wider text-text-slate/65 mb-2 font-mono">
-                      Service Required
+                      Service Required <span className="text-primary">*</span>
                     </label>
                     <select
                       id="service"
                       name="service"
                       value={formData.service}
                       onChange={handleChange}
-                      className="px-4 py-3 rounded-xl bg-bg-slate/50 border border-white/5 text-text-white placeholder-text-slate/35 focus:outline-none focus:border-primary/70 transition-all font-sans text-sm appearance-none"
+                      className={`px-4 py-3 rounded-xl bg-bg-slate/50 border text-text-white placeholder-text-slate/35 focus:outline-none focus:border-primary/70 transition-all font-sans text-sm appearance-none ${
+                        errors.service ? "border-red-500/50" : "border-white/5"
+                      }`}
                     >
                       <option value="" disabled className="bg-bg-dark">Select a service</option>
-                      <option value="bespoke-mapping" className="bg-bg-dark">Bespoke Map Creation & Design</option>
-                      <option value="webmapping-dashboards" className="bg-bg-dark">Interactive Dashboards & Web Maps</option>
-                      <option value="database-development" className="bg-bg-dark">Spatial Database Development</option>
-                      <option value="gis-applications" className="bg-bg-dark">GIS Web & Mobile Applications</option>
-                      <option value="spatial-analysis" className="bg-bg-dark">Spatial Data Analysis</option>
-                      <option value="satellite-processing" className="bg-bg-dark">Satellite Imagery Processing</option>
+                      <option value="Bespoke Map Creation & Design" className="bg-bg-dark">Bespoke Map Creation & Design</option>
+                      <option value="Interactive Dashboards & Web Maps" className="bg-bg-dark">Interactive Dashboards & Web Maps</option>
+                      <option value="Spatial Database Development" className="bg-bg-dark">Spatial Database Development</option>
+                      <option value="GIS Web & Mobile Applications" className="bg-bg-dark">GIS Web & Mobile Applications</option>
+                      <option value="Spatial Data Analysis" className="bg-bg-dark">Spatial Data Analysis</option>
+                      <option value="Satellite Imagery Processing" className="bg-bg-dark">Satellite Imagery Processing</option>
                     </select>
+                    {errors.service && (
+                      <span className="text-red-400 text-[11px] mt-1.5 block font-sans">{errors.service}</span>
+                    )}
                   </div>
 
                   <div className="flex flex-col text-left">
@@ -270,9 +349,14 @@ export default function Contact() {
                       rows={4}
                       value={formData.message}
                       onChange={handleChange}
-                      className="px-4 py-3 rounded-xl bg-bg-slate/50 border border-white/5 text-text-white placeholder-text-slate/35 focus:outline-none focus:border-primary/70 transition-all font-sans text-sm resize-none"
+                      className={`px-4 py-3 rounded-xl bg-bg-slate/50 border text-text-white placeholder-text-slate/35 focus:outline-none focus:border-primary/70 transition-all font-sans text-sm resize-none ${
+                        errors.message ? "border-red-500/50" : "border-white/5"
+                      }`}
                       placeholder="Tell us about your project parameters, spatial datasets, or requirements..."
                     />
+                    {errors.message && (
+                      <span className="text-red-400 text-[11px] mt-1.5 block font-sans">{errors.message}</span>
+                    )}
                   </div>
 
                   <button
@@ -280,7 +364,7 @@ export default function Contact() {
                     disabled={status === "submitting"}
                     className="w-full py-4 rounded-xl font-outfit font-bold text-sm text-text-white bg-gradient-to-r from-primary to-secondary hover:from-primary/95 hover:to-secondary/95 shadow-[0_4px_20px_rgba(37,99,235,0.2)] hover:shadow-[0_4px_25px_rgba(124,58,237,0.3)] transition-all flex items-center justify-center gap-2 group cursor-pointer disabled:opacity-50"
                   >
-                    <span>{status === "submitting" ? "Sending Request..." : "Send Consultation Request"}</span>
+                    <span>{status === "submitting" ? "Sending..." : "Send Consultation Request"}</span>
                     {status !== "submitting" && <Send className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />}
                   </button>
                 </form>

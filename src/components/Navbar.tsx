@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Compass, ArrowUpRight } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 
 const NAV_ITEMS = [
   { name: "Home", href: "#home" },
@@ -83,9 +83,12 @@ export default function Navbar() {
             onClick={(e) => scrollToSection(e, "#home")}
             className="flex items-center gap-2 group cursor-pointer"
           >
-            <div className="relative w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-secondary flex items-center justify-center text-text-white shadow-[0_0_15px_rgba(37,99,235,0.3)]">
-              <Compass className="w-5 h-5 animate-pulse-slow" />
-              <div className="absolute inset-0 rounded-lg bg-primary blur-md opacity-0 group-hover:opacity-40 transition-opacity duration-300" />
+            <div className="relative w-8 h-8 flex items-center justify-center">
+              <img
+                src="/Logo/The Map Ventures Logo.png"
+                alt="The Map Ventures Logo"
+                className="w-8 h-8 object-contain"
+              />
             </div>
             <span className="font-outfit font-bold text-lg md:text-xl tracking-wider bg-clip-text text-transparent bg-gradient-to-r from-text-white via-text-white to-primary/80">
               THE MAP VENTURES

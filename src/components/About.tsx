@@ -4,6 +4,49 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Shield, Eye, Award, CheckCircle, Globe } from "lucide-react";
 
+const TEAM = [
+  {
+    name: "Zubair Abdullah",
+    role: "Managing Director",
+    image: "/Pictures_of_Directors/Zubair.png"
+  },
+  {
+    name: "Hassan Masood",
+    role: "Director Operations",
+    image: "/Pictures_of_Directors/Hassan.png"
+  },
+  {
+    name: "Umer Safdar",
+    role: "Director Strategy",
+    image: "/Pictures_of_Directors/Umer.png"
+  },
+  {
+    name: "Hamza Latif",
+    role: "GIS Consultant",
+    initials: "HL"
+  },
+  {
+    name: "Tayyab Raza",
+    role: "GIS Analyst",
+    initials: "TR"
+  },
+  {
+    name: "Zainab Mushtaq",
+    role: "GIS Analyst",
+    initials: "ZM"
+  },
+  {
+    name: "Iqra Latif",
+    role: "Business Development Manager",
+    initials: "IL"
+  },
+  {
+    name: "Ahmed Ayaz Tahir",
+    role: "UI/UX Designer",
+    initials: "AT"
+  }
+];
+
 export default function About() {
   const [activeTab, setActiveTab] = useState<"mission" | "vision">("mission");
 
@@ -153,6 +196,54 @@ export default function About() {
             </motion.div>
           </div>
         </div>
+
+        {/* Meet the Team Section */}
+        <div className="mt-24 pt-16 border-t border-white/5">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-sm font-semibold tracking-wider text-primary uppercase mb-3 block">
+              Our Experts
+            </span>
+            <h3 className="font-outfit text-3xl sm:text-4xl font-extrabold text-text-white tracking-tight">
+              Meet the Team
+            </h3>
+            <p className="text-text-slate/85 mt-3 text-sm sm:text-base">
+              Our dedicated professionals combine years of experience in spatial systems, remote sensing, and custom development.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
+            {TEAM.map((member, i) => (
+              <div
+                key={i}
+                className="group relative rounded-2xl p-6 bg-bg-slate/20 border border-white/5 overflow-hidden transition-all duration-300 flex flex-col items-center text-center"
+              >
+                {/* Photo Container */}
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border border-white/10 group-hover:border-primary/50 transition-colors duration-300 mb-4 bg-bg-dark flex items-center justify-center relative shrink-0">
+                  {member.image ? (
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover transition-transform duration-350 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-tr from-primary/10 to-secondary/10 flex items-center justify-center font-outfit font-extrabold text-2xl text-primary uppercase select-none">
+                      {member.initials}
+                    </div>
+                  )}
+                </div>
+
+                {/* Member Details */}
+                <h4 className="font-outfit text-base sm:text-lg font-extrabold text-text-white mb-1">
+                  {member.name}
+                </h4>
+                <p className="text-xs text-text-slate/65 font-medium">
+                  {member.role}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
       </div>
     </section>
   );

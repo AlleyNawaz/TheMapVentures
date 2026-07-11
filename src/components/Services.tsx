@@ -8,8 +8,13 @@ import {
   Database, 
   Smartphone, 
   TrendingUp, 
-  Satellite, 
-  ArrowUpRight 
+  Satellite,
+  Building,
+  Leaf,
+  ShieldAlert,
+  MapPin,
+  Sprout,
+  Heart
 } from "lucide-react";
 
 const SERVICES = [
@@ -57,11 +62,20 @@ const SERVICES = [
   },
 ];
 
+const FOCUS_AREAS = [
+  { name: "Real Estate", icon: Building },
+  { name: "Environment", icon: Leaf },
+  { name: "Disaster Preparedness & Management", icon: ShieldAlert },
+  { name: "Urban Planning", icon: MapPin },
+  { name: "Agriculture", icon: Sprout },
+  { name: "Social Impact & Development", icon: Heart }
+];
+
 const containerVariants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.08,
     },
   },
 };
@@ -98,7 +112,7 @@ export default function Services() {
           <h2 className="font-outfit text-3xl sm:text-4xl md:text-5xl font-extrabold text-text-white tracking-tight mb-4">
             Geospatial Services We Offer
           </h2>
-          <p className="text-text-slate/80 text-base sm:text-lg">
+          <p className="text-text-slate/85 text-base sm:text-lg">
             We provide full-spectrum GIS, remote sensing, and custom spatial development services to empower data-driven decisions.
           </p>
         </div>
@@ -117,11 +131,11 @@ export default function Services() {
               <motion.div
                 key={index}
                 variants={cardVariants}
-                whileHover={{ y: -6, scale: 1.01 }}
+                whileHover={{ y: -4 }}
                 style={{
                   boxShadow: `0 4px 30px rgba(0, 0, 0, 0.2)`
                 }}
-                className="group relative rounded-2xl p-8 bg-bg-dark/40 border border-white/5 overflow-hidden transition-all duration-300 hover:border-primary/20"
+                className="group relative rounded-2xl p-8 bg-bg-dark/40 border border-white/5 overflow-hidden transition-all duration-300 hover:border-primary/20 select-none"
               >
                 {/* Background glow hover effect */}
                 <div 
@@ -136,7 +150,7 @@ export default function Services() {
 
                 {/* Icon Container */}
                 <div className="w-12 h-12 rounded-xl bg-bg-slate border border-white/10 flex items-center justify-center text-primary group-hover:text-text-white group-hover:border-primary/50 transition-colors duration-300 mb-6">
-                  <Icon className="w-6 h-6 group-hover:scale-110 transition-transform duration-300" />
+                  <Icon className="w-6 h-6 group-hover:scale-105 transition-transform duration-300" />
                 </div>
 
                 {/* Title */}
@@ -145,19 +159,48 @@ export default function Services() {
                 </h3>
 
                 {/* Description */}
-                <p className="text-text-slate/80 text-sm leading-relaxed mb-6 font-sans">
+                <p className="text-text-slate/80 text-sm leading-relaxed font-sans">
                   {service.description}
                 </p>
-
-                {/* Learn More link */}
-                <div className="flex items-center gap-1 text-xs font-semibold text-text-slate/60 group-hover:text-text-white transition-colors duration-300 mt-auto cursor-pointer">
-                  <span>Explore capabilities</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </div>
               </motion.div>
             );
           })}
         </motion.div>
+
+        {/* Focus Areas Subsection */}
+        <div className="mt-24 pt-16 border-t border-white/10">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-sm font-semibold tracking-wider text-primary uppercase mb-3 block">
+              Sectors We Serve
+            </span>
+            <h3 className="font-outfit text-2xl sm:text-3xl font-extrabold text-text-white tracking-tight">
+              Focus Areas
+            </h3>
+            <p className="text-text-slate/85 mt-3 text-sm sm:text-base">
+              Applying spatial methodologies and custom tools across critical engineering and development domains.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            {FOCUS_AREAS.map((area, i) => {
+              const Icon = area.icon;
+              return (
+                <div
+                  key={i}
+                  className="p-5 rounded-2xl bg-bg-dark/30 border border-white/5 flex flex-col items-center text-center transition-all duration-300 hover:border-primary/20 select-none"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-bg-slate border border-white/5 flex items-center justify-center text-primary mb-4 transition-colors duration-300">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <span className="font-outfit text-xs sm:text-sm font-bold text-text-white">
+                    {area.name}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
       </div>
     </section>
   );

@@ -5,12 +5,12 @@
   --color-secondary: #7C3AED;
   --color-accent: #22C55E;
   
-  --color-bg-deep: #020617;
-  --color-bg-dark: #071124;
-  --color-bg-slate: #0F172A;
+  --color-bg-deep: #0f172a;
+  --color-bg-dark: #1e293b;
+  --color-bg-slate: #334155;
   
   --color-text-white: #FFFFFF;
-  --color-text-slate: #CBD5E1;
+  --color-text-slate: #E2E8F0;
   
   --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-radar: radar-pulse 6s linear infinite;
@@ -18,8 +18,8 @@
 }
 
 :root {
-  --background: #020617;
-  --foreground: #CBD5E1;
+  --background: #0f172a;
+  --foreground: #E2E8F0;
 }
 
 * {
@@ -39,14 +39,14 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #020617;
+  background: #0f172a;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #334155;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #475569;
 }
 
 /* Custom Utilities for GIS / Geospatial aesthetic */

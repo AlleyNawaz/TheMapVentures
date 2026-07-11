@@ -4,10 +4,10 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Services from "@/components/Services";
 import Projects from "@/components/Projects";
+import FeaturedMaps from "@/components/FeaturedMaps";
 import Process from "@/components/Process";
 import Technologies from "@/components/Technologies";
 import WhyChooseUs from "@/components/WhyChooseUs";
-import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -21,11 +21,17 @@ export default function Home() {
         {/* Hero visual grid section */}
         <Hero />
 
+        {/* Interactive About Company sections */}
+        <About />
+
         {/* Dynamic Services grid */}
         <Services />
 
         {/* Spatial Projects showcases */}
         <Projects />
+
+        {/* Featured Maps Gallery */}
+        <FeaturedMaps />
 
         {/* Process roadmap timeline */}
         <Process />
@@ -33,14 +39,8 @@ export default function Home() {
         {/* Why Choose Us feature cards */}
         <WhyChooseUs />
 
-        {/* Interactive About Company sections */}
-        <About />
-
         {/* Technology expertise stacks */}
         <Technologies />
-
-        {/* Client endorsements slider */}
-        <Testimonials />
 
         {/* Consultation secure form details */}
         <Contact />

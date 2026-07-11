@@ -26,7 +26,9 @@ const TECH_DATA = [
       { name: "Sentinel-2", level: "ESA Copernicus" },
       { name: "Landsat 8/9", level: "USGS" },
       { name: "Google Earth Engine", level: "Cloud Platform" },
-      { name: "SAGA / GRASS GIS", level: "Raster Processing" }
+      { name: "SAGA / GRASS GIS", level: "Raster Processing" },
+      { name: "ERDAS IMAGINE", level: "Raster Processing" },
+      { name: "ENVI", level: "Image Analysis" }
     ]
   },
   {
