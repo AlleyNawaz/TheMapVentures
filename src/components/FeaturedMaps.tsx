@@ -2,56 +2,65 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ZoomIn, ChevronLeft, ChevronRight, X, Image as ImageIcon, Play } from "lucide-react";
+import { ZoomIn, ChevronLeft, ChevronRight, X, Image as ImageIcon, Play, Crosshair } from "lucide-react";
 
 interface MapItem {
   title: string;
   description: string;
   src: string;
   videoUrl?: string;
+  coords: string;
 }
 
 const MAPS: MapItem[] = [
   {
     title: "Agricultural Susceptibility Map of Balakot",
     description: "Spatial profile highlighting agricultural lands vulnerable to landslides and erosion risks in the Balakot valley.",
-    src: "/Maps/Agricultral susceptibility Map of Balakot.jpeg"
+    src: "/Maps/Agricultral susceptibility Map of Balakot.jpeg",
+    coords: "34.5494° N, 73.3497° E"
   },
   {
     title: "Gaza Destruction Map",
     description: "Crisis mapping displaying building damage and structural impacts based on temporal satellite image analysis.",
-    src: "/Maps/Gaza Destruction Map.png"
+    src: "/Maps/Gaza Destruction Map.png",
+    coords: "31.3547° N, 34.3088° E"
   },
   {
     title: "Incidents of Violence Against Women Map",
     description: "District-level spatial density mapping and incident clustering of reports to support social protection initiatives.",
-    src: "/Maps/Incidents of Violence Against Women - Map.png"
+    src: "/Maps/Incidents of Violence Against Women - Map.png",
+    coords: "30.3753° N, 69.3451° E"
   },
   {
     title: "Islamabad LULC Analysis Map",
     description: "Land Use and Land Cover mapping of Islamabad capital territory, outlining urban sprawl and vegetation distribution.",
-    src: "/Maps/Islamabad LULC Analysis - Map.png"
+    src: "/Maps/Islamabad LULC Analysis - Map.png",
+    coords: "33.6844° N, 73.0479° E"
   },
   {
     title: "Male vs Female Literacy Comparison Map",
     description: "Comparative spatial disparity visualization analyzing gender literacy rates across Pakistan districts.",
-    src: "/Maps/Male_Female_Comparison_Comparison - Map.png"
+    src: "/Maps/Male_Female_Comparison_Comparison - Map.png",
+    coords: "30.0844° N, 70.9079° E"
   },
   {
     title: "Pakistan Literacy Map",
     description: "District-wise literacy rate classification mapping highlighting regional educational gradients.",
-    src: "/Maps/Pakistan Literacy Map.png"
+    src: "/Maps/Pakistan Literacy Map.png",
+    coords: "30.3753° N, 69.3451° E"
   },
   {
     title: "Seismic Hazard Map of Pakistan",
     description: "Peak ground acceleration mapping profiling regional tectonic hazards and structural safety boundaries.",
-    src: "/Maps/Seismic Hazard Map of Pakistan.png"
+    src: "/Maps/Seismic Hazard Map of Pakistan.png",
+    coords: "30.1543° N, 71.5249° E"
   },
   {
     title: "Historical Terrorism Dashboard Video",
     description: "Video demonstration of the historical terrorism events dashboard mapping global spatial trends and timeline intensities.",
     src: "https://img.youtube.com/vi/MUymvuqy3ls/hqdefault.jpg",
-    videoUrl: "https://youtube.com/shorts/MUymvuqy3ls"
+    videoUrl: "https://youtube.com/shorts/MUymvuqy3ls",
+    coords: "0.0000° N, 0.0000° E"
   }
 ];
 
@@ -83,24 +92,22 @@ export default function FeaturedMaps() {
   };
 
   return (
-    <section id="featured-maps" className="relative py-24 bg-bg-dark overflow-hidden">
-      {/* Grid lines pattern */}
-      <div className="absolute inset-0 grid-bg-fine opacity-20 pointer-events-none" />
+    <section id="featured-maps" className="relative py-28 bg-slate-50 text-slate-900 border-t border-slate-200 overflow-hidden grid-bg-light">
+      {/* Lights */}
+      <div className="absolute top-1/2 right-[-10%] w-[380px] h-[380px] rounded-full bg-primary/5 blur-[95px] pointer-events-none" />
 
-      {/* Decorative Glow */}
-      <div className="absolute top-1/2 left-[-10%] w-[350px] h-[350px] rounded-full bg-secondary/5 blur-[90px] pointer-events-none" />
-
-      <div className="relative z-10 w-[92%] max-w-7xl mx-auto">
+      <div className="relative z-10 w-[92%] max-w-6xl mx-auto">
+        
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <span className="text-sm font-semibold tracking-wider text-primary uppercase mb-3 block">
+          <span className="text-[10px] font-bold tracking-widest text-primary uppercase mb-3 block font-mono">
             Cartographic Output
           </span>
-          <h2 className="font-outfit text-3xl sm:text-4xl md:text-5xl font-extrabold text-text-white tracking-tight mb-4">
+          <h2 className="font-outfit text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 tracking-tight mb-4">
             Featured Maps Gallery
           </h2>
-          <p className="text-text-slate/85 text-base sm:text-lg">
-            Browse high-precision maps generated through spatial database analysis, satellite image processing, and advanced cartography.
+          <p className="text-slate-500 text-base sm:text-lg max-w-xl mx-auto">
+            Browse high-precision maps and dynamic dashboards generated through spatial databases and remote sensing.
           </p>
         </div>
 
@@ -109,15 +116,15 @@ export default function FeaturedMaps() {
           {MAPS.map((map, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: index * 0.05 }}
               onClick={() => setCurrentIndex(index)}
-              className="group relative rounded-2xl bg-bg-slate/10 border border-white/5 overflow-hidden transition-all duration-300 hover:border-primary/20 hover:bg-bg-slate/20 cursor-pointer flex flex-col h-full"
+              className="group relative rounded-3xl bg-white border border-slate-200/60 overflow-hidden transition-all duration-300 hover:border-primary/25 hover:shadow-lg shadow-sm flex flex-col h-full cursor-pointer"
             >
               {/* Image Box */}
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-bg-dark border-b border-white/5 shrink-0 flex items-center justify-center">
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-900 border-b border-slate-100 shrink-0 flex items-center justify-center">
                 <img
                   src={map.src}
                   alt={map.title}
@@ -127,9 +134,9 @@ export default function FeaturedMaps() {
 
                 {/* Hover overlay with zoom icon */}
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <div className="w-12 h-12 rounded-full bg-primary/80 border border-white/20 flex items-center justify-center text-text-white scale-90 group-hover:scale-100 transition-transform duration-300 shadow-lg">
+                  <div className="w-12 h-12 rounded-full bg-primary/80 border border-white/20 flex items-center justify-center text-white scale-90 group-hover:scale-100 transition-transform duration-300 shadow-lg">
                     {map.videoUrl ? (
-                      <Play className="w-5 h-5 fill-text-white text-text-white ml-0.5" />
+                      <Play className="w-5 h-5 fill-white text-white ml-0.5" />
                     ) : (
                       <ZoomIn className="w-5 h-5" />
                     )}
@@ -137,7 +144,7 @@ export default function FeaturedMaps() {
                 </div>
                 
                 {/* Visual tag indicator */}
-                <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm px-2 py-1 rounded border border-white/10 text-[9px] font-mono text-text-slate flex items-center gap-1">
+                <div className="absolute bottom-3 right-3 bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded border border-white/10 text-[9px] font-mono text-slate-200 flex items-center gap-1">
                   {map.videoUrl ? (
                     <>
                       <Play className="w-2.5 h-2.5 text-primary fill-primary" />
@@ -153,13 +160,20 @@ export default function FeaturedMaps() {
               </div>
 
               {/* Description Box */}
-              <div className="p-6 flex flex-col flex-1 text-left">
-                <h3 className="font-outfit text-lg font-bold text-text-white mb-2 group-hover:text-primary transition-colors duration-300">
-                  {map.title}
-                </h3>
-                <p className="text-text-slate/75 text-xs sm:text-sm font-sans leading-relaxed flex-1">
-                  {map.description}
-                </p>
+              <div className="p-6 flex flex-col justify-between flex-1 text-left">
+                <div>
+                  <h3 className="font-outfit text-base sm:text-lg font-bold text-slate-950 mb-2 group-hover:text-primary transition-colors duration-300">
+                    {map.title}
+                  </h3>
+                  <p className="text-slate-600 text-xs leading-relaxed font-sans mb-4">
+                    {map.description}
+                  </p>
+                </div>
+                
+                <div className="flex items-center gap-1.5 pt-4 border-t border-slate-100 font-mono text-[9px] text-slate-400 mt-auto">
+                  <Crosshair className="w-3 h-3 text-primary/65" />
+                  <span>{map.coords}</span>
+                </div>
               </div>
             </motion.div>
           ))}
@@ -173,7 +187,7 @@ export default function FeaturedMaps() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex flex-col bg-black/95 backdrop-blur-md"
+            className="fixed inset-0 z-50 flex flex-col bg-black/95 backdrop-blur-xl"
             onClick={() => setCurrentIndex(null)}
           >
             {/* Header Controls */}
@@ -182,21 +196,21 @@ export default function FeaturedMaps() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="text-left max-w-[70%]">
-                <h3 className="font-outfit text-lg font-bold text-text-white truncate">
+                <h3 className="font-outfit text-lg font-bold text-white truncate">
                   {MAPS[currentIndex].title}
                 </h3>
-                <p className="text-xs text-text-slate/60 font-mono hidden sm:block">
-                  Map {currentIndex + 1} of {MAPS.length} | Use Left/Right keys to browse
+                <p className="text-xs text-slate-400 font-mono hidden sm:block">
+                  Map {currentIndex + 1} of {MAPS.length} | Arrow keys to navigate
                 </p>
               </div>
 
               <div className="flex items-center gap-4">
                 <button
                   onClick={() => setCurrentIndex(null)}
-                  className="p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-text-slate hover:text-text-white transition-all cursor-pointer"
+                  className="p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all cursor-pointer"
                   aria-label="Close gallery"
                 >
-                  <X className="w-5 h-5" />
+                  <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
@@ -209,10 +223,10 @@ export default function FeaturedMaps() {
                   e.stopPropagation();
                   handlePrev();
                 }}
-                className="absolute left-4 md:left-8 z-10 p-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-text-slate hover:text-text-white transition-all shadow-lg cursor-pointer"
+                className="absolute left-4 md:left-8 z-10 p-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all shadow-lg cursor-pointer"
                 aria-label="Previous map"
               >
-                <ChevronLeft className="w-6 h-6" />
+                <ChevronLeft className="w-5 h-5" />
               </button>
 
               {/* Map Image container */}
@@ -227,7 +241,7 @@ export default function FeaturedMaps() {
                         ? MAPS[currentIndex].videoUrl!.split("shorts/")[1]?.split("?")[0]
                         : MAPS[currentIndex].videoUrl!.split("v=")[1]?.split("&")[0]
                     }?autoplay=1`}
-                    className="w-[90vw] max-w-4xl aspect-video border border-white/10 rounded-lg shadow-2xl"
+                    className="w-[90vw] max-w-4xl aspect-video border border-white/10 rounded-2xl shadow-2xl"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                     allowFullScreen
                   />
@@ -246,19 +260,19 @@ export default function FeaturedMaps() {
                   e.stopPropagation();
                   handleNext();
                 }}
-                className="absolute right-4 md:right-8 z-10 p-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-text-slate hover:text-text-white transition-all shadow-lg cursor-pointer"
+                className="absolute right-4 md:right-8 z-10 p-3 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white transition-all shadow-lg cursor-pointer"
                 aria-label="Next map"
               >
-                <ChevronRight className="w-6 h-6" />
+                <ChevronRight className="w-5 h-5" />
               </button>
             </div>
 
             {/* Bottom Caption Overlay */}
             <div 
-              className="w-full bg-black/60 px-6 py-5 border-t border-white/5 text-center"
+              className="w-full bg-black/60 px-6 py-6 border-t border-white/5 text-center"
               onClick={(e) => e.stopPropagation()}
             >
-              <p className="text-text-slate text-sm max-w-3xl mx-auto font-sans leading-relaxed">
+              <p className="text-slate-300 text-sm max-w-3xl mx-auto font-sans leading-relaxed">
                 {MAPS[currentIndex].description}
               </p>
             </div>

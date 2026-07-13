@@ -2,63 +2,78 @@
 
 import React, { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 
-// Stats details
 const STATS = [
   { value: "30+", label: "Projects Delivered" },
-  { value: "100+", label: "Maps Created" },
+  { value: "100+", label: "Maps Reconstructed" },
   { value: "95%", label: "Satisfaction Rate" },
 ];
 
+interface Node {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  radius: number;
+  alpha: number;
+}
+
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const mouseRef = useRef({ x: -9999, y: -9999 });
 
-  // Background Particles and GIS Connection Net Animation
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationFrameId: number;
+    let animationId: number;
     let width = (canvas.width = window.innerWidth);
     let height = (canvas.height = window.innerHeight);
 
     const handleResize = () => {
+      if (!canvas) return;
       width = canvas.width = window.innerWidth;
       height = canvas.height = window.innerHeight;
     };
     window.addEventListener("resize", handleResize);
 
-    // Particles
-    const particleCount = 45;
-    const particles: Array<{
-      x: number;
-      y: number;
-      vx: number;
-      vy: number;
-      radius: number;
-      alpha: number;
-    }> = [];
+    const handleMouseMove = (e: MouseEvent) => {
+      mouseRef.current.x = e.clientX;
+      mouseRef.current.y = e.clientY;
+    };
 
-    for (let i = 0; i < particleCount; i++) {
-      particles.push({
+    const handleMouseLeave = () => {
+      mouseRef.current.x = -9999;
+      mouseRef.current.y = -9999;
+    };
+
+    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mouseleave", handleMouseLeave);
+
+    // Initialize 60 constellation nodes
+    const nodeCount = 60;
+    const nodes: Node[] = [];
+    for (let i = 0; i < nodeCount; i++) {
+      nodes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.4,
-        vy: (Math.random() - 0.5) * 0.4,
-        radius: Math.random() * 2 + 1,
-        alpha: Math.random() * 0.5 + 0.2,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        radius: Math.random() * 1.5 + 1,
+        alpha: Math.random() * 0.3 + 0.15,
       });
     }
 
     const draw = () => {
       ctx.clearRect(0, 0, width, height);
 
-      // Draw horizontal & vertical coordinate lines (lat/long grid)
-      ctx.strokeStyle = "rgba(37, 99, 235, 0.04)";
+      // 1. Draw Lat/Long Grid coordinates lines in light color
+      ctx.strokeStyle = "rgba(9, 13, 31, 0.025)";
       ctx.lineWidth = 1;
-      const step = 60;
+      const step = 80;
       for (let x = 0; x < width; x += step) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
@@ -72,42 +87,62 @@ export default function Hero() {
         ctx.stroke();
       }
 
-      // Draw & update particles
-      particles.forEach((p, idx) => {
-        p.x += p.vx;
-        p.y += p.vy;
+      // 2. Update & Draw Constellation Nodes
+      nodes.forEach((node) => {
+        // Natural drift
+        node.x += node.vx;
+        node.y += node.vy;
 
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
+        // Bounce on borders
+        if (node.x < 0 || node.x > width) node.vx *= -1;
+        if (node.y < 0 || node.y > height) node.vy *= -1;
 
+        // Mouse interaction (repel nodes slightly)
+        const dx = mouseRef.current.x - node.x;
+        const dy = mouseRef.current.y - node.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 150) {
+          const force = (150 - dist) / 150;
+          const angle = Math.atan2(dy, dx);
+          node.x -= Math.cos(angle) * force * 1.5;
+          node.y -= Math.sin(angle) * force * 1.5;
+        }
+
+        // Draw dot in blue-purple tint
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(37, 99, 235, ${p.alpha})`;
+        ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(59, 130, 246, ${node.alpha})`;
         ctx.fill();
+      });
 
-        // Connect nearby particles to simulate a network
-        for (let j = idx + 1; j < particles.length; j++) {
-          const p2 = particles[j];
-          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
-          if (dist < 150) {
+      // 3. Connect nodes that are close to each other
+      for (let i = 0; i < nodes.length; i++) {
+        for (let j = i + 1; j < nodes.length; j++) {
+          const n1 = nodes[i];
+          const n2 = nodes[j];
+          const distance = Math.hypot(n1.x - n2.x, n1.y - n2.y);
+          if (distance < 130) {
             ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(124, 58, 237, ${0.1 * (1 - dist / 150)})`;
+            ctx.moveTo(n1.x, n1.y);
+            ctx.lineTo(n2.x, n2.y);
+            const lineAlpha = (130 - distance) / 130 * 0.08;
+            ctx.strokeStyle = `rgba(139, 92, 246, ${lineAlpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }
         }
-      });
+      }
 
-      animationFrameId = requestAnimationFrame(draw);
+      animationId = requestAnimationFrame(draw);
     };
 
     draw();
 
     return () => {
       window.removeEventListener("resize", handleResize);
-      cancelAnimationFrame(animationFrameId);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mouseleave", handleMouseLeave);
+      cancelAnimationFrame(animationId);
     };
   }, []);
 
@@ -115,7 +150,7 @@ export default function Hero() {
     const el = document.getElementById(id);
     if (el) {
       window.scrollTo({
-        top: el.offsetTop - 90,
+        top: el.offsetTop - 100,
         behavior: "smooth",
       });
     }
@@ -124,75 +159,94 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen pt-28 pb-16 flex items-center overflow-hidden bg-bg-deep"
+      className="relative min-h-[95vh] flex items-center justify-center overflow-hidden bg-slate-50/50 border-b border-slate-200/50"
     >
-      {/* Canvas background */}
-      <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none" />
+      {/* Interactive canvas backdrop */}
+      <canvas ref={canvasRef} className="absolute inset-0 z-0 pointer-events-none opacity-80" />
 
-      {/* Decorative gradients */}
-      <div className="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] rounded-full bg-secondary/10 blur-[130px] pointer-events-none" />
+      {/* Massive radial glows with lower opacity for light background */}
+      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] rounded-full bg-primary/5 blur-[120px] z-0 pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 translate-x-1/2 translate-y-1/2 w-[55vw] h-[55vw] rounded-full bg-secondary/5 blur-[120px] z-0 pointer-events-none" />
 
-      <div className="relative z-10 w-[92%] max-w-4xl mx-auto flex flex-col items-center justify-center text-center">
+      {/* Spatial HUD lines overlay in dark slate tint */}
+      <div className="absolute top-10 left-10 w-24 h-[1px] bg-slate-900/5 hidden lg:block" />
+      <div className="absolute top-10 left-10 w-[1px] h-24 bg-slate-900/5 hidden lg:block" />
+      <div className="absolute bottom-10 right-10 w-24 h-[1px] bg-slate-900/5 hidden lg:block" />
+      <div className="absolute bottom-10 right-10 w-[1px] h-24 bg-slate-900/5 hidden lg:block" />
+
+      <div className="relative z-10 w-[92%] max-w-4xl mx-auto flex flex-col items-center justify-center text-center pt-20">
+
+        {/* Huge Headline */}
         <motion.h1
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-outfit text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-text-white leading-[1.1] mb-6"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="font-outfit text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-slate-950 leading-[1.08] mb-6 text-rendering-optimize"
         >
-          GIS & Remote Sensing Solutions <br />
+          Mapping the Future of <br className="hidden sm:inline" />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-secondary to-accent">
-            That Drive Better Decisions
+            Spatial Intelligence
           </span>
         </motion.h1>
 
+        {/* Supporting Paragraph */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-base sm:text-lg text-text-slate/90 max-w-2xl mb-8 leading-relaxed font-sans font-medium"
+          transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+          className="text-base sm:text-lg text-slate-600 max-w-2xl mb-10 leading-relaxed font-sans font-medium"
         >
-          Delivering Precise, Innovative, and Impactful GIS and Remote Sensing Solutions.
+          Delivering Precise, Innovative, and Impactful GIS and Remote Sensing Solutions. Reconstructing complex spatial databases into enterprise-grade insights.
         </motion.p>
 
+        {/* CTA Buttons */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-12"
+          transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 w-full sm:w-auto"
         >
           <button
             onClick={() => scrollToSection("projects")}
-            className="px-6 py-3 rounded-full text-sm font-bold bg-gradient-to-r from-primary to-secondary text-text-white shadow-[0_4px_20px_rgba(37,99,235,0.25)] hover:shadow-[0_4px_30px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs font-bold font-outfit bg-slate-950 text-white shadow-xl hover:bg-primary hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex items-center justify-center gap-1"
           >
-            Explore Projects
+            <span>Explore Spatial Cases</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
           <button
             onClick={() => scrollToSection("contact")}
-            className="px-6 py-3 rounded-full text-sm font-bold bg-bg-dark border border-white/10 hover:border-primary/50 text-text-white hover:bg-bg-slate/45 transition-all duration-300 cursor-pointer"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs font-bold font-outfit bg-white border border-slate-200 hover:border-primary/45 text-slate-700 hover:bg-slate-50 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
           >
-            Contact Us
+            Request Consultation
           </button>
         </motion.div>
 
-        {/* Statistics Grid */}
+        {/* Dynamic Statistics Bar */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.4 }}
-          className="grid grid-cols-3 gap-8 pt-8 border-t border-white/10 w-full max-w-2xl mx-auto justify-items-center"
+          transition={{ duration: 1, delay: 0.4 }}
+          className="grid grid-cols-3 gap-6 sm:gap-12 pt-10 border-t border-slate-200/60 w-full max-w-2xl mx-auto justify-items-center"
         >
           {STATS.map((stat, i) => (
             <div key={i} className="flex flex-col items-center text-center">
-              <span className="text-2xl sm:text-3xl font-extrabold font-outfit text-text-white bg-clip-text bg-gradient-to-r from-text-white to-primary">
+              <span className="text-2xl sm:text-3xl font-black font-outfit text-slate-950 bg-clip-text bg-gradient-to-r from-slate-950 to-primary">
                 {stat.value}
               </span>
-              <span className="text-xs text-text-slate/75 uppercase tracking-wide mt-1 font-medium">
+              <span className="text-[10px] sm:text-[11px] text-slate-400 uppercase tracking-widest mt-1 font-bold font-mono">
                 {stat.label}
               </span>
             </div>
           ))}
         </motion.div>
+      </div>
+
+      {/* Floating HUD Lat/Long indicators in gray */}
+      <div className="absolute bottom-6 left-6 font-mono text-[9px] text-slate-400 hidden sm:block">
+        LAT: 33° 43&apos; 01&quot; N | LON: 73° 04&apos; 01&quot; E
+      </div>
+      <div className="absolute bottom-6 right-6 font-mono text-[9px] text-slate-400 hidden sm:block">
+        ALT: 540M | EPSG: 4326
       </div>
     </section>
   );

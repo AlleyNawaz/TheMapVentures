@@ -2,90 +2,169 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ShieldCheck, Cpu, Settings, Truck } from "lucide-react";
-
-const FEATURES = [
-  {
-    icon: ShieldCheck,
-    title: "Accurate Analysis",
-    description: "Advanced geospatial methodologies ensuring precision mapping and scientific integrity.",
-    color: "border-primary/20 hover:border-primary/60",
-    iconColor: "text-primary",
-  },
-  {
-    icon: Cpu,
-    title: "Modern Technology",
-    description: "Utilizing industry-leading GIS tools, cloud computing, and automated remote sensing workflows.",
-    color: "border-secondary/20 hover:border-secondary/60",
-    iconColor: "text-secondary",
-  },
-  {
-    icon: Settings,
-    title: "Tailored Solutions",
-    description: "Custom software integrations and analysis pipelines built around specific client requirements.",
-    color: "border-accent/20 hover:border-accent/60",
-    iconColor: "text-accent",
-  },
-  {
-    icon: Truck,
-    title: "Reliable Delivery",
-    description: "Professional project execution, strict quality check parameters, and dedicated post-launch support.",
-    color: "border-blue-400/20 hover:border-blue-400/60",
-    iconColor: "text-blue-400",
-  },
-];
+import { XCircle, CheckCircle2, TrendingUp, Clock, Code } from "lucide-react";
 
 export default function WhyChooseUs() {
   return (
-    <section className="relative py-24 bg-bg-dark overflow-hidden">
-      {/* Grid pattern overlay */}
-      <div className="absolute inset-0 grid-bg-fine opacity-25 pointer-events-none" />
+    <section className="relative py-28 bg-white text-slate-900 grid-bg-light border-t border-slate-200">
+      
+      {/* Glow shapes */}
+      <div className="absolute top-1/3 left-0 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[95px] pointer-events-none" />
 
-      <div className="relative z-10 w-[92%] max-w-7xl mx-auto">
-        {/* Header content */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-sm font-semibold tracking-wider text-primary uppercase mb-3 block">
-            Why Choose Us
+      <div className="relative z-10 w-[92%] max-w-5xl mx-auto">
+        
+        {/* Section Header */}
+        <div className="text-left mb-20">
+          <span className="text-[10px] font-bold tracking-widest text-primary uppercase mb-3 block font-mono">
+            Spatial Efficiency
           </span>
-          <h2 className="font-outfit text-3xl sm:text-4xl md:text-5xl font-extrabold text-text-white tracking-tight mb-4">
-            Partner for Spatial Excellence
+          <h2 className="font-outfit text-3xl sm:text-4xl md:text-5xl font-black text-slate-950 tracking-tight leading-tight">
+            The Shift to Spatial Intelligence
           </h2>
-          <p className="text-text-slate/85 text-base">
-            We deliver industry-leading analysis and modern data tools tailored to your exact business objectives.
+          <p className="text-slate-500 mt-3 text-base sm:text-lg max-w-xl">
+            Compare traditional data cataloging against modern geospatial processing pipelines engineered by The Map Ventures.
           </p>
         </div>
 
-        {/* Feature Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {FEATURES.map((feature, idx) => {
-            const Icon = feature.icon;
-            return (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                className={`group p-8 rounded-2xl bg-bg-slate/40 border ${feature.color} transition-all duration-300 hover:bg-bg-slate/70 flex flex-col`}
-              >
-                {/* Icon wrapper */}
-                <div className="w-12 h-12 rounded-xl bg-bg-dark border border-white/5 flex items-center justify-center mb-6 group-hover:scale-105 transition-transform duration-300">
-                  <Icon className={`w-6 h-6 ${feature.iconColor}`} />
+        {/* Before vs. After Bento Layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-20">
+          
+          {/* Before Card */}
+          <motion.div
+            initial={{ opacity: 0, x: -15 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="p-8 rounded-3xl bg-slate-50 border border-slate-200 flex flex-col justify-between text-left"
+          >
+            <div>
+              <div className="flex items-center gap-2 mb-6">
+                <div className="p-1 rounded bg-red-100 text-red-600">
+                  <XCircle className="w-4 h-4" />
                 </div>
+                <span className="text-[10px] font-bold font-mono tracking-widest text-red-500 uppercase">Siloed Workflows</span>
+              </div>
 
-                {/* Title */}
-                <h3 className="font-outfit text-lg font-bold text-text-white mb-2 font-semibold">
-                  {feature.title}
-                </h3>
+              <h3 className="font-outfit text-xl font-bold text-slate-950 mb-6">
+                Traditional GIS Operations
+              </h3>
 
-                {/* Description */}
-                <p className="text-text-slate/75 text-sm leading-relaxed font-sans">
-                  {feature.description}
-                </p>
-              </motion.div>
-            );
-          })}
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-2 shrink-0" />
+                  <p className="text-xs sm:text-sm text-slate-500 font-sans">
+                    Flat logs and geospatial indices stored inside disconnected spreadsheets and local folders.
+                  </p>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-2 shrink-0" />
+                  <p className="text-xs sm:text-sm text-slate-500 font-sans">
+                    Days wasted manually cleaning and calibrating bands for Landsat/Sentinel imagery.
+                  </p>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-400 mt-2 shrink-0" />
+                  <p className="text-xs sm:text-sm text-slate-500 font-sans">
+                    Sluggish static maps exported as static PDFs, lacking interactive filters or query hooks.
+                  </p>
+                </li>
+              </ul>
+            </div>
+            
+            <div className="pt-8 border-t border-slate-200 mt-8 font-mono text-[9px] text-slate-400">
+              STATUS: Bottlenecked
+            </div>
+          </motion.div>
+
+          {/* After Card */}
+          <motion.div
+            initial={{ opacity: 0, x: 15 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5 }}
+            className="p-8 rounded-3xl bg-white border border-primary/20 shadow-[0_15px_40px_rgba(59,130,246,0.04)] flex flex-col justify-between text-left relative overflow-hidden"
+          >
+            {/* Visual glow overlay */}
+            <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-2xl pointer-events-none" />
+
+            <div>
+              <div className="flex items-center gap-2 mb-6">
+                <div className="p-1 rounded bg-emerald-100 text-emerald-600">
+                  <CheckCircle2 className="w-4 h-4 animate-pulse" />
+                </div>
+                <span className="text-[10px] font-bold font-mono tracking-widest text-emerald-600 uppercase">Map Ventures Pipeline</span>
+              </div>
+
+              <h3 className="font-outfit text-xl font-bold text-slate-950 mb-6">
+                Spatial Intelligence Integration
+              </h3>
+
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+                  <p className="text-xs sm:text-sm text-slate-700 font-sans font-medium">
+                    PostGIS database indexing serving coordinates queries in under 150 milliseconds.
+                  </p>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+                  <p className="text-xs sm:text-sm text-slate-700 font-sans font-medium">
+                    Automated indices extraction (NDVI, NDWI) powered by Google Earth Engine scripts.
+                  </p>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0" />
+                  <p className="text-xs sm:text-sm text-slate-700 font-sans font-medium">
+                    Polished web portals displaying vector charts and time-series clustering.
+                  </p>
+                </li>
+              </ul>
+            </div>
+            
+            <div className="pt-8 border-t border-slate-200 mt-8 font-mono text-[9px] text-primary flex items-center justify-between">
+              <span>STATUS: Optimized</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-primary animate-ping" />
+            </div>
+          </motion.div>
+
         </div>
+
+        {/* Metrics Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 pt-10 border-t border-slate-200 w-full max-w-4xl mx-auto">
+          <div className="flex flex-col text-left">
+            <div className="flex items-center gap-2 mb-2 text-primary">
+              <TrendingUp className="w-4 h-4" />
+              <span className="text-[10px] font-bold font-mono tracking-widest text-slate-400 uppercase">Query Speed</span>
+            </div>
+            <h4 className="font-outfit text-3xl font-extrabold text-slate-950 mb-1">95%</h4>
+            <p className="text-xs text-slate-500 leading-relaxed font-sans">
+              reduction in database search lag compared to standard queries.
+            </p>
+          </div>
+
+          <div className="flex flex-col text-left">
+            <div className="flex items-center gap-2 mb-2 text-secondary">
+              <Clock className="w-4 h-4" />
+              <span className="text-[10px] font-bold font-mono tracking-widest text-slate-400 uppercase">Automation</span>
+            </div>
+            <h4 className="font-outfit text-3xl font-extrabold text-slate-950 mb-1">4.2 Days</h4>
+            <p className="text-xs text-slate-500 leading-relaxed font-sans">
+              saved per imaging process run using Earth Engine cloud workflows.
+            </p>
+          </div>
+
+          <div className="flex flex-col text-left">
+            <div className="flex items-center gap-2 mb-2 text-emerald-500">
+              <Code className="w-4 h-4" />
+              <span className="text-[10px] font-bold font-mono tracking-widest text-slate-400 uppercase">Availability</span>
+            </div>
+            <h4 className="font-outfit text-3xl font-extrabold text-slate-950 mb-1">100%</h4>
+            <p className="text-xs text-slate-500 leading-relaxed font-sans">
+              compatibility with standard serverless web APIs and mobile frameworks.
+            </p>
+          </div>
+        </div>
+
       </div>
     </section>
   );
