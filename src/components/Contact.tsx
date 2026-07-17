@@ -33,6 +33,7 @@ export default function Contact() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [focusedField, setFocusedField] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState("");
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -83,6 +84,7 @@ export default function Contact() {
     }
 
     setStatus("submitting");
+    setSubmitError("");
 
     try {
       const response = await fetch("/api/contact", {
@@ -112,11 +114,13 @@ export default function Contact() {
           setStatus("idle");
         } else {
           setStatus("error");
+          setSubmitError(data.message || "Please review your credentials or try again later.");
         }
       }
     } catch (error) {
       console.error("Form submission error:", error);
       setStatus("error");
+      setSubmitError("Failed to connect to the server. Please check your internet connection.");
     }
   };
 
@@ -233,7 +237,7 @@ export default function Contact() {
                           <AlertCircle className="w-4 h-4 shrink-0" />
                           <span>Dispatch Failed</span>
                         </div>
-                        <span className="pl-6 text-slate-500">Please review your credentials or try again later.</span>
+                        <span className="pl-6 text-slate-500">{submitError || "Please review your credentials or try again later."}</span>
                       </div>
                     )}
 
