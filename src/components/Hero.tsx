@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
@@ -213,12 +214,12 @@ export default function Hero() {
             <span>Explore Spatial Cases</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
-          <button
-            onClick={() => scrollToSection("contact")}
-            className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs font-bold font-outfit bg-white border border-slate-200 hover:border-primary/45 text-slate-700 hover:bg-slate-50 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
+          <Link
+            href="/contact"
+            className="w-full sm:w-auto px-7 py-3.5 rounded-full text-xs font-bold font-outfit bg-white border border-slate-200 hover:border-primary/45 text-slate-700 hover:bg-slate-50 hover:-translate-y-0.5 transition-all duration-300 cursor-pointer flex items-center justify-center"
           >
             Request Consultation
-          </button>
+          </Link>
         </motion.div>
 
         {/* Dynamic Statistics Bar */}
