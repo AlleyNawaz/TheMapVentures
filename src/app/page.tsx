@@ -3,6 +3,7 @@ import Link from "next/link";
 import Hero from "@/components/Hero";
 import TrustedBy from "@/components/TrustedBy";
 import WhyChooseUs from "@/components/WhyChooseUs";
+import Projects from "@/components/Projects";
 
 export default function Home() {
   return (
@@ -16,6 +17,9 @@ export default function Home() {
 
         {/* Why Choose Us feature cards */}
         <WhyChooseUs />
+
+        {/* Featured Projects showcases */}
+        <Projects />
 
         {/* Home SaaS CTA Block */}
         <section className="relative py-24 bg-white border-t border-slate-200 overflow-hidden text-center grid-bg-light">

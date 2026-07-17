@@ -64,7 +64,7 @@ export async function POST(request: Request) {
 
     // 4. Configure Nodemailer transporter using Gmail SMTP
     const gmailUser = process.env.GMAIL_USER;
-    const gmailPassword = process.env.GMAIL_APP_PASSWORD;
+    const gmailPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
 
     if (!gmailUser || !gmailPassword) {
       console.error("Missing Gmail SMTP environment variables.");
@@ -75,9 +75,7 @@ export async function POST(request: Request) {
     }
 
     const transporter = nodemailer.createTransport({
-      host: "smtp.gmail.com",
-      port: 465,
-      secure: true, // Port 465 requires SSL/secure connection
+      service: "gmail",
       auth: {
         user: gmailUser,
         pass: gmailPassword,
@@ -126,10 +124,10 @@ export async function POST(request: Request) {
     `;
 
     const adminMailOptions = {
-      from: `"${firstName} ${lastName}" <${gmailUser}>`,
+      from: `"The Map Ventures Contact Form" <${gmailUser}>`,
       to: "themapventures@gmail.com",
       replyTo: email,
-      subject: "New Spatial Project Inquiry",
+      subject: `New Spatial Project Inquiry from ${firstName} ${lastName}`,
       html: adminMailHtml,
     };
 
