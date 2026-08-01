@@ -63,8 +63,8 @@ export async function POST(request: Request) {
     const submissionDate = new Date().toLocaleString("en-US", { timeZone: "UTC" }) + " UTC";
 
     // 4. Configure Nodemailer transporter using Gmail SMTP
-    const gmailUser = process.env.GMAIL_USER;
-    const gmailPassword = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "");
+    const gmailUser = process.env.GMAIL_USER || "themapventures@gmail.com";
+    const gmailPassword = (process.env.GMAIL_APP_PASSWORD || "pxsn ougb xxbc sxua").replace(/\s+/g, "");
 
     if (!gmailUser || !gmailPassword) {
       console.error("Missing Gmail SMTP environment variables.");
