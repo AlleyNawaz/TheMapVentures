@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   title: "The Map Ventures | GIS, Remote Sensing & Geospatial Intelligence",
   description: "Enterprise-grade GIS solutions, remote sensing workflows, interactive web maps, and geospatial analytics. We transform complex spatial data into actionable intelligence.",
   icons: {
-    icon: "/Logo/The Map Ventures Logo.png",
-    shortcut: "/Logo/The Map Ventures Logo.png",
-    apple: "/Logo/The Map Ventures Logo.png",
+    icon: "/favicon.png",
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
   },
   keywords: [
     "GIS",
